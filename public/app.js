@@ -73,12 +73,11 @@
   // ─────────────────────────────────────────────────────────────────
 
   const firebaseConfig = {
-    apiKey: "AIzaSyBxMiF2l0eaKmEuoGMaRT3MEI4umzF5X5U",
-    authDomain: "gen-lang-client-0299103693.firebaseapp.com",
-    projectId: "gen-lang-client-0299103693",
-    storageBucket: "gen-lang-client-0299103693.firebasestorage.app",
-    messagingSenderId: "570039256607",
-    appId: "1:570039256607:web:ae154c8ac8b79ede2e772a"
+    apiKey: "Axxxxxxxxxxxxxxxxxxxxxxxxxx",
+    authDomain: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    projectId: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    storageBucket: "gexxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    appId: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
   };
 
   // Initialize Firebase safely
