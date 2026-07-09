@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiaryAlchemist — Transform Thoughts Into Prose</title>
+  <meta name="description" content="DiaryAlchemist is a premium AI-powered diary journaling app that transforms your raw thoughts, bullet points, and voice recordings into beautifully crafted journal entries." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Ambient Background — floating gradient orbs
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--gold"></div>
+    <div class="ambient-orb ambient-orb--violet"></div>
+    <div class="ambient-orb ambient-orb--teal"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       App Container
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="app">
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Sidebar
+         ───────────────────────────────────────────────────────────── -->
+    <aside class="sidebar" aria-label="Primary sidebar">
+
+      <!-- Sidebar Header -->
+      <header class="sidebar-header">
+        <h1 class="sidebar-logo">DiaryAlchemist</h1>
+        <p class="sidebar-tagline">Transform thoughts into prose</p>
+      </header>
+
+      <!-- Sidebar Navigation -->
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="sidebar-nav-btn active" data-view="create" aria-label="Create new entry" id="nav-create">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            <path d="M2 2l7.586 7.586"></path>
+            <circle cx="11" cy="11" r="2"></circle>
+          </svg>
+          <span>Create</span>
+        </button>
+
+        <button class="sidebar-nav-btn" data-view="history" aria-label="View journal history" id="nav-history">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>History</span>
+        </button>
+
+        <button class="sidebar-nav-btn" data-view="analytics" aria-label="View emotional analytics" id="nav-analytics">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Analytics</span>
+        </button>
+
+        <button class="sidebar-nav-btn" data-view="memoir" aria-label="Browse memoir prompts" id="nav-memoir">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Memoir Prompts</span>
+        </button>
+
+        <button class="sidebar-nav-btn" data-view="settings" aria-label="Open settings" id="nav-settings">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+      </nav>
+
+      <!-- User Profile Widget -->
+      <div class="user-profile-widget hidden" id="user-profile-widget">
+        <img class="user-avatar" id="user-avatar" src="" alt="User profile picture" />
+        <div class="user-details">
+          <span class="user-name" id="user-name">Keeper</span>
+          <button class="sign-out-btn" id="sign-out-btn" aria-label="Sign out of account">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Recent Entries -->
+      <section class="sidebar-entries" aria-label="Recent journal entries">
+        <h3 class="sidebar-entries-title">Recent Entries</h3>
+        <div id="entries-list"></div>
+        <div class="entries-empty" id="entries-empty">
+          <span class="entries-empty-icon" aria-hidden="true">📝</span>
+          <p>No entries yet. Start writing!</p>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- Sidebar Overlay (mobile backdrop) -->
+    <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+    <!-- Mobile Toggle Button -->
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle sidebar navigation" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         Main Content
+         ───────────────────────────────────────────────────────────── -->
+    <main class="main-content">
+
+      <!-- ═══════════════════════════════════════════════════════════
+           View: Create
+           ═══════════════════════════════════════════════════════════ -->
+      <section id="view-create" class="view active" aria-label="Create new journal entry">
+
+        <div class="view-header">
+          <h2>New Entry</h2>
+          <span id="date-widget" class="date-widget"></span>
+        </div>
+
+        <div class="workspace">
+
+          <!-- Input Panel -->
+          <div class="input-panel glass-card">
+
+            <div class="input-tabs" role="tablist" aria-label="Input method">
+              <button class="input-tab active" data-input="text" role="tab" aria-selected="true" aria-controls="input-text" id="tab-text">✏️ Text</button>
+              <button class="input-tab" data-input="bullets" role="tab" aria-selected="false" aria-controls="input-bullets" id="tab-bullets">📋 Bullets</button>
+              <button class="input-tab" data-input="voice" role="tab" aria-selected="false" aria-controls="input-voice" id="tab-voice">🎙️ Voice</button>
+            </div>
+
+            <!-- Text Input -->
+            <div id="input-text" class="input-area" role="tabpanel" aria-labelledby="tab-text">
+              <textarea class="text-input" id="main-textarea" placeholder="Pour your thoughts here... What happened today? How did it make you feel?" aria-label="Write your diary entry"></textarea>
+            </div>
+
+            <!-- Bullets Input -->
+            <div id="input-bullets" class="input-area hidden" role="tabpanel" aria-labelledby="tab-bullets">
+              <div class="bullets-container" id="bullets-container">
+                <div class="bullet-item">
+                  <span class="bullet-dot" aria-hidden="true"></span>
+                  <input class="bullet-input" type="text" placeholder="Add a thought..." aria-label="Bullet point thought" />
+                  <button class="bullet-remove" aria-label="Remove this bullet point">&times;</button>
+                </div>
+              </div>
+              <button class="add-bullet-btn" id="add-bullet" aria-label="Add another bullet point">+ Add another thought</button>
+            </div>
+
+            <!-- Voice Input -->
+            <div id="input-voice" class="input-area hidden" role="tabpanel" aria-labelledby="tab-voice">
+              <div class="voice-container">
+                <button class="voice-btn" id="voice-record-btn" aria-label="Start voice recording">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                    <path d="M12 1a4 4 0 0 0-4 4v7a4 4 0 0 0 8 0V5a4 4 0 0 0-4-4z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"></path>
+                    <line x1="12" y1="19" x2="12" y2="23" stroke="white" stroke-width="2" stroke-linecap="round"></line>
+                    <line x1="8" y1="23" x2="16" y2="23" stroke="white" stroke-width="2" stroke-linecap="round"></line>
+                  </svg>
+                </button>
+                <div class="waveform" id="waveform" aria-hidden="true">
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                  <span class="waveform-bar"></span>
+                </div>
+                <p class="voice-status" id="voice-status">Click the microphone to start recording</p>
+                <div class="voice-transcript" id="voice-transcript"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Controls Panel -->
+          <div class="controls-panel glass-card">
+
+            <div class="control-group">
+              <label class="control-label" id="style-label">Writing Style</label>
+              <div class="tone-cards" role="radiogroup" aria-labelledby="style-label">
+                <button class="tone-card active" data-tone="reflective" role="radio" aria-checked="true">🪞 Reflective</button>
+                <button class="tone-card" data-tone="poetic" role="radio" aria-checked="false">🌙 Poetic</button>
+                <button class="tone-card" data-tone="professional" role="radio" aria-checked="false">💼 Professional</button>
+                <button class="tone-card" data-tone="casual" role="radio" aria-checked="false">😎 Casual</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="mood-slider">Today's Mood: <span id="mood-label">🙂 Neutral</span></label>
+              <div class="mood-slider-container">
+                <input class="mood-slider" id="mood-slider" type="range" min="1" max="5" value="3" aria-label="Select your mood from sad to ecstatic" />
+                <div class="mood-emoji-labels" aria-hidden="true">
+                  <span>😢</span>
+                  <span>😐</span>
+                  <span>😊</span>
+                  <span>😄</span>
+                  <span>🤩</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="transform-btn" id="transform-btn" aria-label="Transform your thoughts into a journal entry">
+              <span class="transform-btn-icon" aria-hidden="true">✨</span>
+              <span class="transform-btn-text">Transform Thoughts</span>
+              <div class="transform-spinner" aria-hidden="true"></div>
+            </button>
+
+          </div>
+
+          <!-- Output Panel -->
+          <div class="output-panel glass-card" id="output-panel">
+
+            <div class="output-header">
+              <h3>Your Journal Entry</h3>
+              <div class="output-meta">
+                <span id="reading-time"></span>
+                <span id="word-count"></span>
+              </div>
+              <div class="output-actions">
+                <button class="action-btn" id="copy-output" aria-label="Copy journal entry to clipboard">📋 Copy</button>
+                <button class="action-btn" id="save-output" aria-label="Save journal entry">💾 Save</button>
+                <button class="action-btn" id="export-output" aria-label="Export journal entry">📄 Export</button>
+              </div>
+            </div>
+
+            <div class="output-content" id="output-content">
+              <p class="output-placeholder">Your beautifully crafted journal entry will appear here after transformation...</p>
+            </div>
+
+            <div class="output-tags" id="output-tags"></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           View: History
+           ═══════════════════════════════════════════════════════════ -->
+      <section id="view-history" class="view" aria-label="Journal history">
+
+        <div class="view-header">
+          <h2>Journal History</h2>
+        </div>
+
+        <div class="history-layout">
+          <!-- Ask Your Journal Chat Panel -->
+          <div class="chat-panel glass-card">
+            <div class="chat-header">
+              <span class="chat-header-icon" aria-hidden="true">💬</span>
+              <div>
+                <h3 class="chat-title">Ask Your Journal</h3>
+                <p class="chat-subtitle">Empathetic second-brain conversation</p>
+              </div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+              <div class="chat-message assistant">
+                Hello! I am your emotionally intelligent journal companion. Ask me anything about your past entries, recurring feelings, collaborators, or long-term goals. I will search your memories securely and synthesize a thoughtful response with exact dates and quotes.
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <input type="text" class="chat-input" id="chat-input" placeholder="Ask your journal a question..." aria-label="Ask your journal a question" />
+              <button class="chat-send-btn" id="chat-send-btn" aria-label="Send query">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Entries Panel -->
+          <div class="history-list-panel">
+            <div class="history-search">
+              <span class="history-search-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input class="history-search-input" id="history-search" type="search" placeholder="Search your entries..." aria-label="Search journal entries" />
+            </div>
+
+            <div class="history-grid" id="history-grid"></div>
+
+            <div class="history-empty" id="history-empty">
+              <div class="history-empty-icon" aria-hidden="true">📖</div>
+              <p>Your journal entries will appear here</p>
+              <p><small>Start by creating your first entry</small></p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           View: Memoir Prompts
+           ═══════════════════════════════════════════════════════════ -->
+      <section id="view-memoir" class="view" aria-label="Memoir writing prompts">
+
+        <div class="view-header">
+          <h2>Memoir Prompts</h2>
+        </div>
+
+        <p class="memoir-intro">Let these thoughtful prompts guide your reflection. Choose one, and let your thoughts flow freely.</p>
+
+        <div class="memoir-grid" id="memoir-grid"></div>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           View: Analytics
+           ═══════════════════════════════════════════════════════════ -->
+      <section id="view-analytics" class="view" aria-label="Emotional analytics">
+
+        <div class="view-header">
+          <h2>Emotional Analytics</h2>
+        </div>
+
+        <p class="analytics-intro">Track your emotional landscape, relationship patterns, and stress thresholds over time.</p>
+
+        <!-- Stats Grid (Burnout, Stress, Happiness) -->
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <h3 class="stat-title">🌱 Emotional Burnout Index</h3>
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 100 50">
+                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="hsla(220, 20%, 50%, 0.15)" stroke-width="8" stroke-linecap="round"/>
+                <path id="burnout-gauge" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="var(--accent-teal)" stroke-width="8" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="126"/>
+              </svg>
+              <div class="gauge-value" id="burnout-value">0%</div>
+            </div>
+            <p class="stat-desc" id="burnout-desc">Steady and balanced mental energy.</p>
+          </div>
+
+          <div class="stat-card glass-card">
+            <h3 class="stat-title">⚡ Stress Threshold Gauge</h3>
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 100 50">
+                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="hsla(220, 20%, 50%, 0.15)" stroke-width="8" stroke-linecap="round"/>
+                <path id="stress-gauge" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="var(--accent-rose)" stroke-width="8" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="126"/>
+              </svg>
+              <div class="gauge-value" id="stress-value">0%</div>
+            </div>
+            <p class="stat-desc" id="stress-desc">No elevated stress markers detected.</p>
+          </div>
+
+          <div class="stat-card glass-card">
+            <h3 class="stat-title">☀️ Core Happiness Ratio</h3>
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 100 50">
+                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="hsla(220, 20%, 50%, 0.15)" stroke-width="8" stroke-linecap="round"/>
+                <path id="happiness-gauge" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="var(--accent-gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="126"/>
+              </svg>
+              <div class="gauge-value" id="happiness-value">0%</div>
+            </div>
+            <p class="stat-desc" id="happiness-desc">Your general mood rating is balanced.</p>
+          </div>
+        </div>
+
+        <!-- SVG Line Chart (Mood Trend) -->
+        <div class="chart-section glass-card">
+          <div class="chart-header">
+            <h3>📈 Mood & Emotional Trend Timeline</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot legend-dot--mood"></span> Mood (1-5)</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--valence"></span> Valence (-1 to 1)</span>
+              <span class="legend-item"><span class="legend-dot legend-dot--arousal"></span> Arousal (0 to 1)</span>
+            </div>
+          </div>
+          <div class="chart-container" id="chart-container">
+            <svg class="trend-chart-svg" id="trend-chart-svg" viewBox="0 0 800 300" width="100%" height="300"></svg>
+            <div class="chart-tooltip" id="chart-tooltip"></div>
+          </div>
+        </div>
+
+        <!-- Weekly Reflection Panel -->
+        <div class="reflection-section glass-card">
+          <h3>🔮 AI Weekly Memory Synthesizer</h3>
+          <p class="settings-description" style="margin-bottom: 12px">Synthesize a rolling high-fidelity reflection analyzing recurring themes, emotional traps, and relationship highlights from your last 7 entries.</p>
+          <button class="settings-btn settings-btn--primary" id="generate-reflection-btn">Generate Weekly Reflection</button>
+          <div class="reflection-output hidden" id="reflection-output">
+            <p class="reflection-text" id="reflection-text"></p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           View: Settings
+           ═══════════════════════════════════════════════════════════ -->
+      <section id="view-settings" class="view" aria-label="Application settings">
+
+        <div class="view-header">
+          <h2>Settings</h2>
+        </div>
+
+        <!-- Security Sanctuary -->
+        <div class="settings-section">
+          <h3 class="settings-section-title">🛡️ Security Sanctuary</h3>
+          <div class="settings-card glass-card">
+            <div class="settings-field">
+              <label class="settings-label" for="security-active-toggle">Sanctuary Password Protection</label>
+              <p class="settings-description">Enable a 4-digit PIN lock. Your entire journal database will be cryptographically encrypted client-side using military-grade AES-GCM 256-bit keys derived from your passcode.</p>
+              <div class="settings-actions" style="margin-top: 12px">
+                <button class="settings-btn settings-btn--primary" id="security-setup-btn">🔑 Enable Passcode PIN</button>
+                <button class="settings-btn settings-btn--danger hidden" id="security-disable-btn">🗑️ Disable Passcode PIN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="settings-section">
+          <h3 class="settings-section-title">💾 Data Management</h3>
+          <div class="settings-card glass-card">
+            <p class="settings-description">Export your journal entries as a JSON file for backup, or import entries from a previous export.</p>
+            <div class="settings-actions">
+              <button class="settings-btn settings-btn--primary" id="export-data">📥 Export All Entries</button>
+              <button class="settings-btn settings-btn--primary" id="import-data">📤 Import Entries</button>
+              <button class="settings-btn settings-btn--danger" id="clear-data">🗑️ Clear All Data</button>
+            </div>
+            <input id="import-file" type="file" accept=".json" style="display: none" aria-label="Select JSON file to import" />
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Modal Overlay
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <article class="modal" id="entry-modal">
+
+      <header class="modal-header">
+        <div>
+          <h3 id="modal-title">Journal Entry</h3>
+          <p id="modal-date" class="entry-card-date"></p>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      </header>
+
+      <div class="modal-body">
+        <div id="modal-content" class="modal-entry-content"></div>
+        <div class="modal-entry-raw">
+          <p class="modal-entry-raw-label">Original Notes</p>
+          <p id="modal-raw"></p>
+        </div>
+        <div class="output-tags" id="modal-tags"></div>
+        <div class="settings-actions" style="margin-top: 24px">
+          <button class="settings-btn settings-btn--primary" id="modal-copy" aria-label="Copy this journal entry">📋 Copy Entry</button>
+          <button class="settings-btn settings-btn--danger" id="modal-delete" aria-label="Delete this journal entry">🗑️ Delete Entry</button>
+        </div>
+      </div>
+
+    </article>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Security Passcode Lock Screen Overlay
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="passcode-overlay" id="passcode-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="passcode-container glass-card">
+      <div class="passcode-header">
+        <div class="passcode-lock-icon" id="passcode-lock-icon">🔒</div>
+        <h2 class="passcode-title" id="passcode-title">Sanctuary Locked</h2>
+        <p class="passcode-subtitle" id="passcode-subtitle">Enter your 4-digit PIN to access your diary</p>
+      </div>
+
+      <!-- Dots display -->
+      <div class="passcode-dots" id="passcode-dots">
+        <span class="passcode-dot"></span>
+        <span class="passcode-dot"></span>
+        <span class="passcode-dot"></span>
+        <span class="passcode-dot"></span>
+      </div>
+
+      <!-- Keypad grid -->
+      <div class="passcode-keypad">
+        <button class="keypad-btn" data-val="1">1</button>
+        <button class="keypad-btn" data-val="2">2</button>
+        <button class="keypad-btn" data-val="3">3</button>
+        <button class="keypad-btn" data-val="4">4</button>
+        <button class="keypad-btn" data-val="5">5</button>
+        <button class="keypad-btn" data-val="6">6</button>
+        <button class="keypad-btn" data-val="7">7</button>
+        <button class="keypad-btn" data-val="8">8</button>
+        <button class="keypad-btn" data-val="9">9</button>
+        <button class="keypad-btn keypad-btn--control" id="passcode-clear">Clear</button>
+        <button class="keypad-btn" data-val="0">0</button>
+        <button class="keypad-btn keypad-btn--control" id="passcode-backspace">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Authentication Gateway Overlay (Google Sign-In)
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="auth-overlay active" id="auth-overlay" aria-hidden="false" role="dialog" aria-modal="true">
+    <div class="auth-container glass-card">
+      <div class="auth-header">
+        <div class="auth-logo-icon" aria-hidden="true">✨</div>
+        <h2 class="auth-title">DiaryAlchemist</h2>
+        <p class="auth-subtitle">Transform thoughts into prose. Secure your memories.</p>
+      </div>
+      <div class="auth-form" style="display: flex; flex-direction: column; gap: 14px; width: 100%; margin-top: 16px;">
+        <input type="text" id="auth-username-input" placeholder="Enter your username..." aria-label="Enter your username" style="width: 100%; padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.05); color: var(--text-primary); font-family: var(--font-sans); font-size: 1rem; outline: none; transition: all 0.3s ease; box-sizing: border-box;" onfocus="this.style.borderColor='var(--accent-gold)'; this.style.boxShadow='0 0 10px rgba(212, 175, 55, 0.15)';" onblur="this.style.borderColor='var(--border-subtle)'; this.style.boxShadow='none';" />
+        <button class="auth-google-btn" id="auth-login-btn" aria-label="Enter Sanctuary" style="background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose)); color: var(--bg-primary); font-weight: 600; border: none; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25); display: flex; align-items: center; justify-content: center; width: 100%; padding: 14px; border-radius: var(--radius-md); font-size: 1rem; cursor: pointer; transition: all 0.3s ease;">
+          <span>Enter Sanctuary</span>
+        </button>
+      </div>
+
+      <!-- Diagnostic Console for Real-time Debugging -->
+      <div id="auth-diagnostics" style="margin-top: 20px; font-family: var(--font-ui); font-size: 0.75rem; color: var(--text-secondary); text-align: left; background: rgba(0, 0, 0, 0.45); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); max-height: 180px; overflow-y: auto; display: block;">
+        <div style="color: var(--accent-gold); font-weight: 600; margin-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 4px; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>📋 System Diagnostics Console</span>
+          <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">Active</span>
+        </div>
+        <div id="diagnostics-list" style="display: flex; flex-direction: column; gap: 4px; font-family: monospace; font-size: 0.7rem; line-height: 1.4; color: var(--text-primary);">
+          <div>⏳ Diagnostics loaded, initializing vault monitoring...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       Toast Notifications
+       ═══════════════════════════════════════════════════════════════ -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Google Firebase SDKs (Compat Mode) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+  <!-- App Logic -->
+  <script src="app.js" defer></script>
+
+</body>
+</html>
